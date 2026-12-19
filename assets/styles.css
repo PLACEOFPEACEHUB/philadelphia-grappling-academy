@@ -17,7 +17,7 @@ body{
   line-height:1.6;
   font-size:16.5px;
 }
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
 .skip{position:absolute;left:-9999px;top:0;background:var(--teal);color:#F5F3EE;padding:10px 16px;z-index:60}
@@ -101,8 +101,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;
   box-shadow:0 10px 30px rgba(20,27,35,.06);
 }
-.program-card picture{display:block;aspect-ratio:1105/453;overflow:hidden}
-.program-card img{width:100%;height:100%;object-fit:cover}
+.program-card picture{display:block;position:relative;aspect-ratio:1105/453;overflow:hidden}
+.program-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .program-body{padding:24px 26px 26px}
 .program-body p{margin-top:10px}
 .program-meta{font-weight:700;color:var(--teal);font-size:.92rem}
@@ -126,9 +126,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 /* Coach */
 .coach{padding:10px 0 88px}
 .coach-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:44px;align-items:center}
-.coach-media{aspect-ratio:3/2}
-.coach-media picture{display:block;width:100%;height:100%}
-.coach-media img{border-radius:18px;width:100%;height:100%;object-fit:cover;box-shadow:0 18px 44px rgba(20,27,35,.18)}
+.coach-media{aspect-ratio:3/2;position:relative}
+.coach-media picture{display:block;position:absolute;inset:0}
+.coach-media img{border-radius:18px;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;box-shadow:0 18px 44px rgba(20,27,35,.18)}
 .coach-copy p{margin-bottom:16px}
 .coach-facts{list-style:none;margin-top:8px;display:grid;gap:10px}
 .coach-facts li{
@@ -147,7 +147,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .location-address{font-style:normal;font-size:1.12rem;line-height:1.55;font-weight:600;margin-bottom:14px}
 .location-phone a{font-weight:700}
 .location-photo{margin-top:40px}
-.location-photo img{width:100%;border-radius:18px;box-shadow:0 18px 44px rgba(20,27,35,.28)}
+.location-photo picture{display:block;position:relative;aspect-ratio:1075/784;overflow:hidden;border-radius:18px;box-shadow:0 18px 44px rgba(20,27,35,.28)}
+.location-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .location-card{background:var(--obsidian);color:var(--cream);border-radius:18px;padding:30px}
 .location-card h3{margin-bottom:16px}
 .visit-steps{margin:0 0 16px 20px;display:grid;gap:12px}

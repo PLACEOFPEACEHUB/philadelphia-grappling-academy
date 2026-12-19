@@ -36,6 +36,7 @@ A second local only artifact: the cache lifetime audit flagged the Python develo
 - The hero image keeps fetchpriority high; every below fold image is lazy loaded. Stylesheet and script remain single small files (about 10 KB and 3.6 KB), the script deferred, no frameworks, no render blocking JavaScript.
 - Fonts: Archivo Black and Montserrat from Google Fonts with display swap and preconnect, unchanged from the launch build; they are the approved system's typefaces.
 - Correction, 2026 12 19 (audit fix pass): as deployed during this pass, the font stylesheet in fact loaded Montserrat only, so headlines rendered in Montserrat. Archivo Black was actually loaded and applied by the audit fix pass (commit e3e4379); see PGA_SITE_AUDIT_AND_IMAGE_FIX_2026-12-19.md.
+- Photo fix, 2026 12 19: all photographs rebuilt a second time with grid measured crops that exclude the host gym's wall branding (see FACT_SHEET.md), and the image slots were made distortion proof in CSS (fixed aspect ratio boxes, absolute filled images, object fit cover everywhere, global height auto). Rendered geometry was re-measured in a real browser at desktop and phone widths after the fix: every image box matches its slot aspect and every file aspect matches its slot, so no slot can stretch. The hero is now 1114 by 486 from an 822 pixel wide sign free crop of the original frame, so wide displays upscale it about 1.3 to 1.9 times; that is the honest ceiling of the sign free source material, recorded in the photo fix report.
 
 ## Byte weights, measured on disk
 
