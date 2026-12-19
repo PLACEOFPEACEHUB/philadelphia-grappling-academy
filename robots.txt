@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://philadelphiagrapplingacademy.com/sitemap.xml
