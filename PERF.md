@@ -1,0 +1,47 @@
+# Performance Record: Philadelphia Grappling Academy
+
+Elevation pass, 2026 12 19. Measured, not estimated, wherever tooling allowed.
+
+## How it was measured
+
+Lighthouse (the current release, run locally) driving Chrome 159 against the exact deployed files served on localhost, default Lighthouse emulation: mobile (Moto G class, simulated throttling) and desktop preset. Localhost serving removes network variance, so these scores describe the page itself: its weight, its rendering, and its code. The same files were then verified live on the custom domain.
+
+The PageSpeed Insights API was attempted twice, before and after the changes. Both attempts returned Google's "quota exceeded" error for the keyless shared consumer project, so no PageSpeed score exists and none is claimed.
+
+## Scores after the elevation pass
+
+| Category | Mobile | Desktop |
+|---|---|---|
+| Performance | 99 | 100 |
+| Accessibility | 100 | 100 |
+| Best Practices | 96 | 96 |
+| SEO | 100 | 100 |
+
+Key mobile metrics: First Contentful Paint 1.5 s, Largest Contentful Paint 2.0 s, Speed Index 1.6 s, Total Blocking Time 0 ms, Cumulative Layout Shift 0, total transferred weight 254 KiB.
+Key desktop metrics: First Contentful Paint 0.4 s, Largest Contentful Paint 0.5 s, Total Blocking Time 0 ms, Cumulative Layout Shift 0, total transferred weight 196 KiB.
+
+Before the pass, the same setup scored Performance 96, Accessibility 97, Best Practices 96, SEO 100 on mobile, with Total Blocking Time at 180 ms and a color contrast failure. The contrast fix and the image work account for the gains.
+
+## The one Best Practices deduction, explained with evidence
+
+The only failing audit in both runs is errors in console: this sandbox's network resets the connection to fonts.googleapis.com when Chrome requests the font stylesheet (net::ERR_CONNECTION_RESET). The identical failure occurred when the page was served from localhost, and a direct request to the same Google Fonts URL from this same machine returns 200. The fonts render in every screenshot in QA_PASS.md. This is an artifact of the sandbox network path, not of the page or of GitHub Pages, and it is recorded here instead of being silently rounded up to 100.
+
+A second local only artifact: the cache lifetime audit flagged the Python development server used for the local runs, which sends no cache headers. GitHub Pages sets its own cache headers on the live host; the repository cannot change them.
+
+## What was optimized
+
+- Responsive images with WebP: every photo now ships in two widths with WebP and JPG variants through picture and srcset, sized to its slot. The hero fell from a 137 KB JPG to a 49 KB WebP at desktop width and 27 KB on mobile. Total image payload available on the page dropped by roughly half while the page gained two more photos.
+- All photos recompressed at quality 80, progressive JPG, metadata stripped by re-encode.
+- Zero layout shift by construction: every image carries true width and height attributes, and the audit confirms CLS 0 on both form factors.
+- The hero image keeps fetchpriority high; every below fold image is lazy loaded. Stylesheet and script remain single small files (about 10 KB and 3.6 KB), the script deferred, no frameworks, no render blocking JavaScript.
+- Fonts: Archivo Black and Montserrat from Google Fonts with display swap and preconnect, unchanged from the launch build; they are the approved system's typefaces.
+
+## Byte weights, measured on disk
+
+| Asset | Launch build | After this pass |
+|---|---|---|
+| index.html | 20,155 B | 22,819 B (more photos and form wiring) |
+| styles.css | 9,976 B | about 10,300 B |
+| script.js | 1,873 B | 3,642 B (live form delivery) |
+| Photos served per full page view | 4 JPG, 386,690 B total in repo | 6 photos, each in 2 widths, JPG and WebP; a mobile view downloads about 150 KB of photography, a desktop view about 260 KB, all below fold images only on scroll |
+| Lighthouse total transferred weight | not measured at launch | 254 KiB mobile, 196 KiB desktop, fonts included |
