@@ -48,3 +48,7 @@ A second local only artifact: the cache lifetime audit flagged the Python develo
 | script.js | 1,873 B | 3,642 B (live form delivery) |
 | Photos served per full page view | 4 JPG, 386,690 B total in repo | 6 photos, each in 2 widths, JPG and WebP; a mobile view downloads about 150 KB of photography, a desktop view about 260 KB, all below fold images only on scroll |
 | Lighthouse total transferred weight | not measured at launch | 254 KiB mobile, 196 KiB desktop, fonts included |
+
+## Sprint recheck, 2026 12 19 (afternoon)
+
+Fresh Lighthouse run against the current deployed build (commit f217a14, served locally by the method used throughout this record; raw reports filed in the PGA goal files as PGA_LIGHTHOUSE_2026-12-19_SPRINT_MOBILE.json and PGA_LIGHTHOUSE_2026-12-19_SPRINT_DESKTOP.json): mobile Performance 99, Accessibility 100, Best Practices 96, SEO 100; LCP 1.6 s, FCP 1.5 s, CLS 0, TBT 0 ms. Desktop Performance 100, Accessibility 100, Best Practices 96, SEO 100; LCP 0.5 s, FCP 0.4 s, CLS 0, TBT 10 ms. The single Best Practices deduction remains the sandbox console network error on the font stylesheet request documented above. Same day GitHub API check: Pages status built, https enforced true, custom 404 true (new this sprint), certificate approved through 2027 03 19; the live certificate matches (expires 2027 03 19). Uptime watchdog full cycle the same afternoon: the PGA homepage check passed.
