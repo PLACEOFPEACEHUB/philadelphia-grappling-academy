@@ -61,7 +61,9 @@ Elevation pass photo decisions, 2026 12 19: the remaining siblings in reference_
 
 ## Brand system
 
-Archivo Black headlines, tracked Montserrat support type, cream #FCEADC, obsidian #0B0B0F, deep teal #0C6B6B, and the master hand symbol, per the approved 2026 12 18 logo system (LOGO_SYSTEM_2026-12-18/FULL_SYSTEM in the OMEGA BJJ design library). The wordmark on this site is set in that system for the Philadelphia Grappling Academy name itself. No Place of Peace lockup, seal, or branding is used as this site's brand.
+THE CLINCH, the owner's own supplied artwork: two figures locked in a clinch forming the crossed mark, with the full name Philadelphia Grappling Academy accompanying the symbol. Palette: Ink #141B23, Chalk #F5F3EE, Schuylkill blue #275878, River mist #C7DCE4. Type: Archivo Black headlines, tracked Montserrat support. No Place of Peace lockup, seal, or branding is used as this site's brand.
+
+Correction, 2026 12 19 (audit fix pass): this section previously described the Place of Peace logo system (cream #FCEADC, obsidian #0B0B0F, deep teal #0C6B6B, master hand symbol), which is not this academy's identity, and the deployed site at that time rendered its headlines in Montserrat alone because the stylesheet never loaded Archivo Black. The Clinch rollout had set the palette and symbol; the audit fix pass (commit e3e4379) loaded Archivo Black and set the headlines, header wordmark, pillar numerals, and footer name in it, verified in the rendered page (document.fonts check: Archivo Black loaded, computed family on the H1).
 
 ## Open facts (deliberately NOT on the page)
 

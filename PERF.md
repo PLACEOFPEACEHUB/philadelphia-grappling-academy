@@ -35,6 +35,7 @@ A second local only artifact: the cache lifetime audit flagged the Python develo
 - Zero layout shift by construction: every image carries true width and height attributes, and the audit confirms CLS 0 on both form factors.
 - The hero image keeps fetchpriority high; every below fold image is lazy loaded. Stylesheet and script remain single small files (about 10 KB and 3.6 KB), the script deferred, no frameworks, no render blocking JavaScript.
 - Fonts: Archivo Black and Montserrat from Google Fonts with display swap and preconnect, unchanged from the launch build; they are the approved system's typefaces.
+- Correction, 2026 12 19 (audit fix pass): as deployed during this pass, the font stylesheet in fact loaded Montserrat only, so headlines rendered in Montserrat. Archivo Black was actually loaded and applied by the audit fix pass (commit e3e4379); see PGA_SITE_AUDIT_AND_IMAGE_FIX_2026-12-19.md.
 
 ## Byte weights, measured on disk
 
