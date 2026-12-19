@@ -42,7 +42,8 @@
       <span class="brand-sub">GRAPPLING ACADEMY</span>
     </span>
   </a>
-  <nav class="site-nav" aria-label="Main">
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
+  <nav class="site-nav" id="siteNav" aria-label="Main">
     <a href="/#programs">Programs</a>
     <a href="/#schedule">Schedule</a>
     <a href="/#coach">Coach</a>
@@ -52,11 +53,11 @@
   </nav>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <section class="intro">
   <div class="wrap">
     <p class="eyebrow eyebrow-dark">Error 404</p>
-    <h2>That page is not on the mats.</h2>
+    <h1>That page is not on the mats.</h1>
     <div class="intro-copy">
       <p>The page you asked for does not exist on this site. Everything the academy offers lives on one page: the programs, the class schedule, the coach, and the free first class form.</p>
       <p><a href="/">Go to the Philadelphia Grappling Academy home page</a> or jump straight to <a href="/#visit">booking a free first class</a>.</p>
@@ -93,5 +94,7 @@
   </div>
   <p class="foot-legal">Philadelphia Grappling Academy classes train at Philadelphia Striking Academy in Manayunk. © 2026 Philadelphia Grappling Academy.</p>
 </footer>
+
+<script src="/assets/script.js" defer></script>
 </body>
 </html>

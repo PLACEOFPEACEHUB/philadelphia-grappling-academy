@@ -14,6 +14,9 @@
     });
   }
 
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var scrollBehavior = reduceMotion ? "auto" : "smooth";
+
   var form = document.getElementById("visitForm");
   if (!form) return;
   var error = document.getElementById("formError");
@@ -39,11 +42,33 @@
     var day = document.getElementById("fDay").value;
     var message = field("fMsg");
     var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    if (!name || !emailOk || !who || !program || !day) {
-      error.textContent = "Please complete your name, a valid email, and the three choices above.";
+    var checks = [
+      { id: "fName", ok: !!name, problem: "your name" },
+      { id: "fEmail", ok: emailOk, problem: "a valid email address" },
+      { id: "fWho", ok: !!who, problem: "who this is for" },
+      { id: "fProgram", ok: !!program, problem: "a program" },
+      { id: "fDay", ok: !!day, problem: "a preferred class" }
+    ];
+    var invalid = checks.filter(function (c) { return !c.ok; });
+    checks.forEach(function (c) {
+      var el = document.getElementById(c.id);
+      if (c.ok) {
+        el.removeAttribute("aria-invalid");
+        el.removeAttribute("aria-describedby");
+      } else {
+        el.setAttribute("aria-invalid", "true");
+        el.setAttribute("aria-describedby", "formError");
+      }
+    });
+    if (invalid.length) {
+      error.textContent =
+        "Please complete the following: " +
+        invalid.map(function (c) { return c.problem; }).join(", ") + ".";
       error.hidden = false;
       result.hidden = true;
-      error.scrollIntoView({ behavior: "smooth", block: "center" });
+      var firstInvalid = document.getElementById(invalid[0].id);
+      firstInvalid.focus({ preventScroll: true });
+      firstInvalid.scrollIntoView({ behavior: scrollBehavior, block: "center" });
       return;
     }
     error.hidden = true;
@@ -82,14 +107,14 @@
           who.charAt(0).toLowerCase() + who.slice(1) +
           ". We will reply to " + email + " to confirm your time.";
         result.hidden = false;
-        result.scrollIntoView({ behavior: "smooth", block: "center" });
+        result.scrollIntoView({ behavior: scrollBehavior, block: "center" });
         form.reset();
       })
       .catch(function () {
         error.textContent =
           "Your request could not be sent just now. Please call the training location at (215) 980 8400 and mention Philadelphia Grappling Academy and the class you chose, and we will book you in.";
         error.hidden = false;
-        error.scrollIntoView({ behavior: "smooth", block: "center" });
+        error.scrollIntoView({ behavior: scrollBehavior, block: "center" });
       })
       .finally(function () {
         sending = false;
