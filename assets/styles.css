@@ -54,7 +54,7 @@ h3{font-family:"Archivo Black",sans-serif;font-size:1.02rem;letter-spacing:.02em
 .nav-cta:hover{background:var(--teal-bright)}
 .nav-toggle{
   display:none;background:none;border:1px solid var(--cream);color:var(--cream);
-  border-radius:8px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;
+  border-radius:8px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:44px;
 }
 
 /* Hero */
@@ -69,6 +69,11 @@ h3{font-family:"Archivo Black",sans-serif;font-size:1.02rem;letter-spacing:.02em
 .btn{
   display:inline-block;text-decoration:none;font-weight:700;letter-spacing:.03em;
   padding:14px 26px;border-radius:999px;border:2px solid transparent;cursor:pointer;font-size:1rem;
+  font-family:inherit;
+}
+.btn[disabled]{opacity:.6;cursor:wait}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid var(--teal-bright);outline-offset:2px;
 }
 .btn-solid{background:var(--teal);color:#fff}
 .btn-solid:hover{background:var(--teal-bright)}
@@ -138,6 +143,8 @@ h3{font-family:"Archivo Black",sans-serif;font-size:1.02rem;letter-spacing:.02em
 .location-copy{max-width:52ch;margin-bottom:20px}
 .location-address{font-style:normal;font-size:1.12rem;line-height:1.55;font-weight:600;margin-bottom:14px}
 .location-phone a{font-weight:700}
+.location-photo{margin-top:40px}
+.location-photo img{width:100%;border-radius:18px;box-shadow:0 18px 44px rgba(11,11,15,.28)}
 .location-card{background:var(--obsidian);color:var(--cream);border-radius:18px;padding:30px}
 .location-card h3{margin-bottom:16px}
 .visit-steps{margin:0 0 16px 20px;display:grid;gap:12px}
@@ -172,6 +179,7 @@ h3{font-family:"Archivo Black",sans-serif;font-size:1.02rem;letter-spacing:.02em
   border:2px solid transparent;border-radius:10px;padding:12px 14px;width:100%;
 }
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal-bright)}
+.hp-field{position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0;pointer-events:none}
 .form-error{grid-column:1 / -1;color:#ffb4a2;font-weight:600}
 .form-submit{grid-column:1 / -1;justify-self:start}
 .form-result{
@@ -188,7 +196,7 @@ h3{font-family:"Archivo Black",sans-serif;font-size:1.02rem;letter-spacing:.02em
 .foot-name{font-family:"Archivo Black",sans-serif;letter-spacing:.05em}
 .foot-line{color:#cfc2b2;font-size:.92rem;margin-top:6px;max-width:34ch}
 .foot-col h3{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:#9fd8d8;margin-bottom:14px}
-.foot-col a{display:block;text-decoration:none;margin-bottom:9px;font-weight:600}
+.foot-col a{display:block;text-decoration:none;margin-bottom:5px;padding:4px 0;font-weight:600}
 .foot-col a:hover{color:#9fd8d8}
 .foot-col p{margin-bottom:9px;color:#e8dccb}
 .foot-legal{

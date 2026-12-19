@@ -50,10 +50,14 @@ All photography is his own real academy material. No stock, no generated people.
 
 | File on the site | Origin |
 |---|---|
-| assets/img/hero-mats.jpg | The approved Philadelphia class photo already published for his Philadelphia classes (public/brand/psa-philadelphia.jpg in his site source) |
-| assets/img/class-instruction.jpg | His reference photo 02_mats_group_psa_wall.jpg, 2026 12 15, cropped to remove screenshot interface elements |
-| assets/img/live-training.jpg | His reference photo 03_mats_live_rolls.jpg, 2026 12 15, cropped the same way |
-| assets/img/coach-teaching.jpg | His reference photo 06_desmond_coaching_mats.jpg, 2026 12 15, cropped the same way |
+| assets/img/hero-mats.jpg (plus 700 and 1114 wide JPG and WebP variants) | The approved Philadelphia class photo already published for his Philadelphia classes (public/brand/psa-philadelphia.jpg in his site source). Used in the hero and, as a room shot, on the Kids BJJ card |
+| assets/img/instruction-*.jpg and .webp | His reference photo 07_cage_instruction_circle.jpg, 2026 12 15, cropped on the right to remove the 2/8 and mute screenshot badges. Adult BJJ card: Coach Dez addressing seated students |
+| assets/img/live-training.jpg (plus variants) | His reference photo 03_mats_live_rolls.jpg, 2026 12 15, cropped to remove screenshot interface elements. No Gi card |
+| assets/img/wrestling-*.jpg and .webp | His reference photo 04_clinch_instruction.jpg, 2026 12 15, cropped on the right and bottom to remove the mute screenshot badge. Wrestling card: two partners working from the clinch |
+| assets/img/coach-teaching.jpg (plus coach-* variants) | His reference photo 06_desmond_coaching_mats.jpg, 2026 12 15. The launch build left a 1/8 screenshot badge in the top right corner; the elevation pass cropped the right 13 percent to remove it, verified visually |
+| assets/img/room-*.jpg and .webp | His reference photo 08_wide_mats.jpg, 2026 12 15, cropped on the right to remove the speaker screenshot badge. Location section: the mat room between rounds |
+
+Elevation pass photo decisions, 2026 12 19: the remaining siblings in reference_photos_2026-12-15 were reviewed and not used. 01_cage_grappling.jpg and 05_mixed_striking_grappling.jpg carry screenshot badges in opposing corners that cannot be cropped without cutting the subjects, and 05 also shows striking training, which this grappling academy's page does not present. No verified photo of a kids class exists in the library, so the Kids BJJ card shows the training room and its alt text says exactly that; it does not claim to depict a kids class. The former class-instruction.jpg (a near duplicate of the hero photo) was removed from the site.
 
 ## Brand system
 
@@ -63,8 +67,9 @@ Archivo Black headlines, tracked Montserrat support type, cream #FCEADC, obsidia
 
 1. Membership prices for Philadelphia Grappling Academy: none exist on file for this name. The page gives no prices and routes cost questions to the free class visit and an in person conversation. Prices recorded for other operations were not imported.
 2. A street address owned by Philadelphia Grappling Academy itself: none exists. Classes train at the PSA address above, which is published as the training location only.
-3. A phone number or email address belonging to Philadelphia Grappling Academy itself: none is set up yet. The page shows the training location phone with attribution, and the visit form is the contact route.
-4. Form delivery: the visit form is a complete front end. Its submission endpoint is not connected yet because no Philadelphia Grappling Academy inbox or form account exists on file. This is a named delivery gap, flagged in the build report.
+3. A phone number belonging to Philadelphia Grappling Academy itself: none exists. The page shows the training location phone with attribution. The one academy email address, train@philadelphiagrapplingacademy.com, exists only as the form delivery destination over Porkbun forwarding (see FORM_DELIVERY.md) and is not published on the page.
+4. Form delivery: connected in the elevation pass, 2026 12 19. The form posts to train@philadelphiagrapplingacademy.com through the FormSubmit address endpoint, and the domain's free Porkbun email forwarding carries that address to his Gmail. Full route, testing evidence, and the single remaining activation step are documented in FORM_DELIVERY.md. The page copy no longer says submissions do not transmit.
 5. Testimonials, reviews, student counts, competition results, and belt lineage for this name: none exist, none are shown.
 6. The Pennsylvania fictitious name filing for this name is in progress, not complete. The page makes no claim about filing status.
 7. Class end times and holiday closures: not in any source, not shown.
+8. YouTube: the channel handle was renamed by the owner to @philadelphiagrapplingacademy after the launch build. The footer link and the structured data sameAs were updated to the full handle in the elevation pass.

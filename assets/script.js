@@ -20,28 +20,81 @@
   var result = document.getElementById("formResult");
   var resultName = document.getElementById("resultName");
   var resultSummary = document.getElementById("resultSummary");
+  var submitBtn = form.querySelector(".form-submit");
+  var ENDPOINT = "https://formsubmit.co/ajax/train@philadelphiagrapplingacademy.com";
+  var sending = false;
+
+  function field(id) {
+    return document.getElementById(id).value.trim();
+  }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var name = document.getElementById("fName").value.trim();
-    var email = document.getElementById("fEmail").value.trim();
+    if (sending) return;
+    var name = field("fName");
+    var email = field("fEmail");
+    var phone = field("fPhone");
     var who = document.getElementById("fWho").value;
     var program = document.getElementById("fProgram").value;
     var day = document.getElementById("fDay").value;
+    var message = field("fMsg");
     var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     if (!name || !emailOk || !who || !program || !day) {
+      error.textContent = "Please complete your name, a valid email, and the three choices above.";
       error.hidden = false;
       result.hidden = true;
       error.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     error.hidden = true;
-    resultName.textContent = name.split(" ")[0];
-    resultSummary.textContent =
-      "You asked about " + program + " (" + day + "), booked as " +
-      who.charAt(0).toLowerCase() + who.slice(1) + ". We will reply to " + email +
-      " to confirm your time once online sending is connected.";
-    result.hidden = false;
-    result.scrollIntoView({ behavior: "smooth", block: "center" });
+    sending = true;
+    submitBtn.disabled = true;
+    var originalLabel = submitBtn.textContent;
+    submitBtn.textContent = "Sending your request";
+
+    var payload = {
+      name: name,
+      email: email,
+      phone: phone,
+      who: who,
+      program: program,
+      preferred_class: day,
+      message: message,
+      _subject: "Free class request from the Philadelphia Grappling Academy website",
+      _template: "table",
+      _captcha: "false",
+      _honey: ""
+    };
+
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error("Send failed with status " + res.status);
+        return res.json().catch(function () { return {}; });
+      })
+      .then(function () {
+        resultName.textContent = name.split(" ")[0];
+        resultSummary.textContent =
+          "You asked about " + program + " (" + day + "), booked as " +
+          who.charAt(0).toLowerCase() + who.slice(1) +
+          ". We will reply to " + email + " to confirm your time.";
+        result.hidden = false;
+        result.scrollIntoView({ behavior: "smooth", block: "center" });
+        form.reset();
+      })
+      .catch(function () {
+        error.textContent =
+          "Your request could not be sent just now. Please call the training location at (215) 980 8400 and mention Philadelphia Grappling Academy and the class you chose, and we will book you in.";
+        error.hidden = false;
+        error.scrollIntoView({ behavior: "smooth", block: "center" });
+      })
+      .finally(function () {
+        sending = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      });
   });
 })();
