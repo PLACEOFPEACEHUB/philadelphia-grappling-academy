@@ -27,7 +27,7 @@ h2{font-size:clamp(1.7rem,3.6vw,2.6rem);margin-bottom:.6em}
 h3{font-family:"Archivo Black",sans-serif;font-size:1.02rem;letter-spacing:.02em}
 .eyebrow{
   font-weight:700;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;
-  color:var(--teal-bright);margin-bottom:14px;
+  color:#3AA7A7;margin-bottom:14px;
 }
 .eyebrow-dark{color:var(--teal)}
 .section-lede{max-width:640px;margin-bottom:28px}
