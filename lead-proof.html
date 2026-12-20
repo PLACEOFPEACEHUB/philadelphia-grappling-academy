@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!--
+  PGA LEAD PROOF PAGE — PREPARED 2026-12-20, NOT DEPLOYED.
+  Deploy target: /lead-proof in ~/workspace/philadelphia-grappling-academy-site (unlinked, noindex).
+  ENDPOINT STATUS: the form below posts to the PROPOSED lane mailbox muse-pioneer@muse.ai.
+  That mailbox does NOT exist yet: this VM has no Muse Mail mailbox (mailbox get, 2026-12-20),
+  and creating one requires the owner approval of the exact address (Muse Mail connector rule).
+  Handle availability verified 2026-12-20: "muse" UNAVAILABLE, "muse-pioneer" AVAILABLE.
+  Do NOT deploy this page until the mailbox exists AND its FormSubmit endpoint is activated
+  from that mailbox. Deploying earlier publishes a form whose deliveries go nowhere.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DRAFT — PGA Lead Proof (parallel path, not a public page)</title>
+<style>
+  body { font-family: Montserrat, Arial, sans-serif; background: #141B23; color: #F5F3EE; margin: 0; padding: 2rem 1rem; }
+  main { max-width: 640px; margin: 0 auto; }
+  .draft { background: #275878; color: #F5F3EE; padding: 0.75rem 1rem; border-radius: 6px; font-weight: 700; }
+  .field { margin: 1rem 0; }
+  label { display: block; margin-bottom: 0.35rem; font-weight: 600; }
+  input, select, textarea { width: 100%; padding: 0.6rem; border-radius: 4px; border: 1px solid #C7DCE4; box-sizing: border-box; }
+  .hp-field { position: absolute; left: -9999px; }
+  button { background: #275878; color: #F5F3EE; border: 0; padding: 0.8rem 1.4rem; border-radius: 6px; font-weight: 700; cursor: pointer; }
+  .form-error { color: #ffb3b3; }
+</style>
+</head>
+<body>
+<main>
+  <p class="draft">DRAFT — internal proof page for the parallel lead path. Not linked from the site. Do not share this URL.</p>
+  <h1>Book a free class (proof copy)</h1>
+  <p>This page replicates the live free class form field for field and posts to the lane controlled FormSubmit endpoint for the parallel confirmation path. Submissions here are for the lead journey proof run only.</p>
+
+  <form class="visit-form" id="visitForm" action="https://formsubmit.co/muse-pioneer@muse.ai" method="POST" novalidate>
+    <input type="hidden" name="_subject" value="Free class request from the Philadelphia Grappling Academy website">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_autoresponse" value="Thank you for your free class request. We have it, and we read every request personally. Coach Dez will reply to this email address to confirm your class time. Plan to arrive about fifteen minutes early, wear comfortable workout clothes, and bring water. No experience is needed, and no gear is required for your first class. If anything changes, just reply to this email and we will find another class that fits. Philadelphia Grappling Academy, training at Philadelphia Striking Academy in Manayunk.">
+    <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="field">
+      <label for="fName">Your name</label>
+      <input id="fName" name="name" type="text" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="fEmail">Email</label>
+      <input id="fEmail" name="email" type="email" autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="fPhone">Phone (optional)</label>
+      <input id="fPhone" name="phone" type="tel" autocomplete="tel">
+    </div>
+    <div class="field">
+      <label for="fWho">Who is this for?</label>
+      <select id="fWho" name="who" required>
+        <option value="">Choose one</option>
+        <option>An adult student</option>
+        <option>A parent or guardian booking for a child</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="fProgram">Program</label>
+      <select id="fProgram" name="program" required>
+        <option value="">Choose one</option>
+        <option>Adult Brazilian Jiu Jitsu</option>
+        <option>Kids Brazilian Jiu Jitsu</option>
+        <option>No Gi Grappling</option>
+        <option>Wrestling</option>
+        <option>Not sure yet</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="fDay">Preferred class</label>
+      <select id="fDay" name="day" required>
+        <option value="">Choose one</option>
+        <option>Monday 6:00 PM Kids</option>
+        <option>Monday 7:00 PM Adults</option>
+        <option>Wednesday 6:00 PM Kids</option>
+        <option>Wednesday 7:00 PM Adults</option>
+        <option>Friday 6:00 PM Kids</option>
+        <option>Friday 7:00 PM Adults</option>
+        <option>Saturday 12:00 PM Adults</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="fMsg">Anything we should know? (optional)</label>
+      <textarea id="fMsg" name="message" rows="4"></textarea>
+    </div>
+    <p class="form-error" id="formError" role="alert" hidden>Please complete your name, a valid email, and the three choices above.</p>
+    <button class="btn btn-solid form-submit" type="submit">Send My Request</button>
+    <div class="form-result" id="formResult" role="status" hidden>
+      <h3>Request sent, <span id="resultName">friend</span>.</h3>
+      <p id="resultSummary"></p>
+      <p>We read every request personally. Nothing is charged and nothing is booked until we confirm a time with you. We look forward to meeting you on the mat.</p>
+    </div>
+  </form>
+</main>
+<script>
+  // Mirrors the live site validation and AJAX behaviour (assets/script.js), pointed at the parallel endpoint.
+  var ENDPOINT = "https://formsubmit.co/ajax/muse-pioneer@muse.ai";
+  var form = document.getElementById("visitForm");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var email = document.getElementById("fEmail").value.trim();
+    var who = document.getElementById("fWho").value;
+    var program = document.getElementById("fProgram").value;
+    var day = document.getElementById("fDay").value;
+    var err = document.getElementById("formError");
+    var validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!name || !validEmail || !who || !program || !day) { err.hidden = false; return; }
+    err.hidden = true;
+    var payload = {
+      name: name,
+      email: email,
+      phone: document.getElementById("fPhone").value.trim(),
+      who: who,
+      program: program,
+      preferred_class: day,
+      message: document.getElementById("fMsg").value.trim(),
+      _subject: "Free class request from the Philadelphia Grappling Academy website",
+      _template: "table",
+      _captcha: "false",
+      _autoresponse: "Thank you for your free class request. We have it, and we read every request personally. Coach Dez will reply to this email address to confirm your class time. Plan to arrive about fifteen minutes early, wear comfortable workout clothes, and bring water. No experience is needed, and no gear is required for your first class. If anything changes, just reply to this email and we will find another class that fits. Philadelphia Grappling Academy, training at Philadelphia Striking Academy in Manayunk.",
+      _honey: ""
+    };
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function () {
+      document.getElementById("resultName").textContent = name.split(" ")[0];
+      document.getElementById("resultSummary").textContent = program + " — " + day + ". We will reply to " + email + ".";
+      document.getElementById("formResult").hidden = false;
+    });
+  });
+</script>
+</body>
+</html>
