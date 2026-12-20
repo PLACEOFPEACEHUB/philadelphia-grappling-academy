@@ -110,6 +110,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .program-body p{margin-top:10px}
 .program-meta{font-weight:700;color:var(--teal);font-size:.92rem}
 
+
+/* Gear */
+.gear{background:var(--obsidian);color:var(--cream);padding:88px 0}
+.gear-lede{color:#E8EBE9}
+.gear-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:10px;align-items:start}
+.gear-card{background:#fff;color:var(--ink);border:1px solid rgba(245,243,238,.22);border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.gear-media{position:relative;aspect-ratio:1164/1024;overflow:hidden;background:#E9E6DF}
+.gear-media-hat{aspect-ratio:1152/1000}
+.gear-media-leggings{aspect-ratio:670/1120}
+.gear-media-shorts{aspect-ratio:770/570}
+.gear-media-spats{aspect-ratio:540/940}
+.gear-media picture{display:block;position:absolute;inset:0}
+.gear-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gear-body{padding:24px 26px 26px}
+.gear-price{font-weight:800;font-size:1.3rem;color:var(--teal);margin-top:6px}
+.gear-body p{margin-top:10px}
+.gear-order{margin-top:20px}
+@media (max-width:900px){.gear-grid{grid-template-columns:1fr}}
+
 /* Pillars */
 .pillars{background:var(--obsidian);color:var(--cream);padding:88px 0}
 .pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:14px}

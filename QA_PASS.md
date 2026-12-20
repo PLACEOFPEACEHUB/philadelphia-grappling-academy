@@ -30,3 +30,11 @@ Elevation pass, 2026 12 19. The launch build had no screenshot level QA. This pa
 ## What remains outside this pass
 
 - One visual pass on the owner's own phone against the live domain is still worth doing for final certainty, because this sandbox's network path to external services is unreliable. Nothing in the captures suggests a defect waiting there; the layout is verified at the two standard widths in a real Chrome.
+
+## Gear section QA, 2026 12 19
+
+- Every gear image derivative was inspected at full size after processing: the hat crop keeps the full hat and its embroidered symbol in frame, the leggings crop keeps the full garment from waistband to ankle, and the shorts crop keeps the full shorts panel. The corrected leggings, spats and shorts proofs were inspected before use: no white symbol anywhere on any of the three garments, the tonal Clinch repeat runs unbroken.
+- Distortion guard: each gear image sits in a fixed aspect ratio box whose ratio equals the shipped file ratio, with object fit cover and true width and height attributes, so no slot can stretch an image.
+- Copy check: the full Gear section and the new FAQ entry were machine scanned for hyphen and dash punctuation in visible copy; none present. Prices on the page match the merch package proposals the owner approved per item ($85, $95, $45, $65, $75); the shorts show no price because none exists of record.
+- Form wiring: the gear inquiry buttons preset the visit form program field to the gear inquiry choice and the class field to the gear inquiry only choice, and prefill the message with the product name and listed price; the form script subject switches to a gear inquiry subject for those submissions. Script syntax verified with node check.
+- Honesty check: no checkout or buy button language anywhere in the section; every card action is labelled as an order inquiry and the section text states that no payment is taken on this site.
