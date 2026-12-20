@@ -38,3 +38,11 @@ Elevation pass, 2026 12 19. The launch build had no screenshot level QA. This pa
 - Copy check: the full Gear section and the new FAQ entry were machine scanned for hyphen and dash punctuation in visible copy; none present. Prices on the page match the merch package proposals the owner approved per item ($85, $95, $45, $65, $75); the shorts show no price because none exists of record.
 - Form wiring: the gear inquiry buttons preset the visit form program field to the gear inquiry choice and the class field to the gear inquiry only choice, and prefill the message with the product name and listed price; the form script subject switches to a gear inquiry subject for those submissions. Script syntax verified with node check.
 - Honesty check: no checkout or buy button language anywhere in the section; every card action is labelled as an order inquiry and the section text states that no payment is taken on this site.
+
+## Gear sale ready QA, 2026 12 19 (evening)
+
+- Buy buttons: the live Gear section carries exactly six Buy buttons, and each live href is byte identical to the verified Stripe Payment Link of record for its item (hoodie, rash guard, dad hat, long sleeve, women leggings, spats, in the order recorded in PERF.md).
+- Shorts: the live Clinch Training Shorts card reads Coming Soon and contains no link or button of any kind.
+- Inquiry removal: the live homepage contains zero occurrences of the word inquiry in any case, and no order inquiry button, form choice or script wiring remains in the shipped source.
+- Images: gear image files, ratios and attributes are unchanged by this pass, so the distortion guard from the Gear section QA above stands; the seven rebuilt site photos are untouched.
+- Copy: the new section lede and gear FAQ answer were scanned for hyphen and dash punctuation in visible copy; none present.

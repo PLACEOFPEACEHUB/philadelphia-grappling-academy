@@ -18,23 +18,6 @@
   var scrollBehavior = reduceMotion ? "auto" : "smooth";
 
 
-  var gearButtons = document.querySelectorAll("[data-gear-product]");
-  gearButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var program = document.getElementById("fProgram");
-      var day = document.getElementById("fDay");
-      var msg = document.getElementById("fMsg");
-      if (program) program.value = "Gear order inquiry";
-      if (day) day.value = "Gear inquiry only, no class booking";
-      if (msg && !msg.value.trim()) {
-        var price = btn.getAttribute("data-gear-price");
-        msg.value =
-          "I would like to order the " + btn.getAttribute("data-gear-product") +
-          (price ? " listed at " + price : "") + ". My size is: ";
-      }
-    });
-  });
-
   var form = document.getElementById("visitForm");
   if (!form) return;
   var error = document.getElementById("formError");
@@ -103,7 +86,7 @@
       program: program,
       preferred_class: day,
       message: message,
-      _subject: program === "Gear order inquiry" ? "Gear order inquiry from the Philadelphia Grappling Academy website" : "Free class request from the Philadelphia Grappling Academy website",
+      _subject: "Free class request from the Philadelphia Grappling Academy website",
       _template: "table",
       _captcha: "false",
       _honey: ""
