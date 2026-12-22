@@ -25,7 +25,7 @@
   var resultName = document.getElementById("resultName");
   var resultSummary = document.getElementById("resultSummary");
   var submitBtn = form.querySelector(".form-submit");
-  var ENDPOINT = "https://formsubmit.co/ajax/train@philadelphiagrapplingacademy.com";
+  var ENDPOINT = "https://formsubmit.co/ajax/muse-pioneer@muse.ai";
   var sending = false;
 
   function field(id) {
@@ -89,6 +89,7 @@
       _subject: "Free class request from the Philadelphia Grappling Academy website",
       _template: "table",
       _captcha: "false",
+      _autoresponse: "Thank you for your free class request. We have it, and we read every request personally. Coach Dez will reply to this email address to confirm your class time. Plan to arrive about fifteen minutes early, wear comfortable workout clothes, and bring water. No experience is needed, and no gear is required for your first class. If anything changes, just reply to this email and we will find another class that fits. Philadelphia Grappling Academy, training at Philadelphia Striking Academy in Manayunk.",
       _honey: ""
     };
 
